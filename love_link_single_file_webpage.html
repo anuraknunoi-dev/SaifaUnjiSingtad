@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Wanna be mine?</title>
+  <style>
+    :root{
+      --bg1:#0b0f19;
+      --bg2:#131a2e;
+      --card:#151d33;
+      --accent1:#ff7aa7;
+      --accent2:#ff4a78;
+      --muted:#c7ccdb;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: 'Inter', system-ui, -apple-system, 'Noto Sans Thai', sans-serif;
+      height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background: radial-gradient(circle at top left, rgba(255,122,167,0.12), transparent 60%),
+                  linear-gradient(160deg, var(--bg1), var(--bg2));
+      color:white;
+      padding:20px;
+    }
+    .card{
+      backdrop-filter: blur(18px);
+      background: rgba(255,255,255,0.04);
+      border-radius:28px;
+      padding:40px 32px;
+      width:100%;
+      max-width:440px;
+      text-align:center;
+      border:1px solid rgba(255,255,255,0.08);
+      box-shadow:0 20px 50px rgba(0,0,0,0.4);
+      animation: fadeIn 0.8s ease;
+    }
+    @keyframes fadeIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+    h1{
+      margin:0 0 12px;
+      font-weight:700;
+      font-size:28px;
+      background:linear-gradient(90deg,var(--accent1),var(--accent2));
+      -webkit-background-clip:text;
+      color:transparent;
+    }
+    p.lead{margin:0 0 26px;color:var(--muted);font-size:15px}
+    .btn-row{display:flex;gap:16px;justify-content:center}
+    button{
+      padding:14px 0;
+      flex:1;
+      border-radius:14px;
+      font-size:17px;
+      border:none;
+      cursor:pointer;
+      font-weight:600;
+      transition:transform .2s, box-shadow .2s;
+    }
+    .yes{
+      background:linear-gradient(90deg,var(--accent1),var(--accent2));
+      color:white;
+      box-shadow:0 6px 20px rgba(255,74,120,0.35);
+    }
+    .yes:hover{transform:translateY(-3px);box-shadow:0 10px 25px rgba(255,74,120,0.45)}
+    .no{
+      background:rgba(255,255,255,0.07);
+      color:var(--muted);
+      border:1px solid rgba(255,255,255,0.1);
+    }
+    .no:hover{transform:translateY(-3px)}
+    .result{
+      margin-top:26px;
+      min-height:60px;
+      font-size:20px;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:10px;
+      font-weight:600;
+    }
+    .heart-pop{
+      font-size:42px;
+      animation: pop .6s ease;
+    }
+    @keyframes pop{0%{transform:scale(.4)}50%{transform:scale(1.25)}100%{transform:scale(1)}}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Wanna be mine?</h1>
+    <p class="lead">เลือกให้ดีนะ… 💗</p>
+
+    <div class="btn-row">
+      <button class="yes" id="yesBtn">YES</button>
+      <button class="no" id="noBtn">NO</button>
+    </div>
+
+    <div id="result" class="result"></div>
+  </div>
+
+  <script>
+    const yesBtn = document.getElementById('yesBtn');
+    const noBtn = document.getElementById('noBtn');
+    const result = document.getElementById('result');
+
+    yesBtn.onclick = ()=>{
+      result.innerHTML = `<div class='heart-pop'>💖</div><div>You're mine</div>`;
+      yesBtn.disabled = true;
+      noBtn.disabled = true;
+    };
+
+    noBtn.onclick = ()=>{
+      result.innerHTML = `<div>😳 เอ่อ… ลองใหม่ก็ได้นะ</div>`;
+      setTimeout(()=> result.innerHTML = '', 1200);
+    };
+  </script>
+</body>
+</html>
